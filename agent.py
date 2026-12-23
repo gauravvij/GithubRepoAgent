@@ -133,6 +133,12 @@ API_MAX_TOKENS: int = _preset["api_max_tokens"]
 
 # Context window size — varies by provider/model.
 MODEL_CONTEXT_LIMIT: int = _preset["context_limit"]
+if (
+    LLM_PROVIDER == "minimax"
+    and MODEL_NAME == "MiniMax-M4"
+    and LLM_BASE_URL.rstrip("/") == _preset["base_url"]
+):
+    MODEL_CONTEXT_LIMIT = 1_000_000
 
 # We reserve headroom for the system prompt, prompt template boilerplate, and
 # the model's own output budget.  The remaining budget is available for code.
