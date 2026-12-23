@@ -99,12 +99,13 @@ MODEL_NAME=google/gemini-2.5-flash-lite   # or any OpenRouter model
 
 #### MiniMax
 
-[MiniMax](https://www.minimaxi.com/) offers high-performance models with a 512K token context window — ideal for analyzing large codebases in fewer chunks.
+The MiniMax preset defaults to M3. To use the [1,000,000-token context window of MiniMax-M4](https://platform.minimax.io/docs/api-reference/text-openai-api.md) for larger analyses, set `MODEL_NAME=MiniMax-M4` with the default MiniMax endpoint.
 
 ```bash
 LLM_PROVIDER=minimax
 MINIMAX_API_KEY=your_key_here
-# MODEL_NAME=MiniMax-M3                # default — latest flagship, enhanced reasoning
+# MODEL_NAME=MiniMax-M3                # default
+# MODEL_NAME=MiniMax-M4                # opt in to the larger context window
 # MODEL_NAME=MiniMax-M2.7              # previous generation
 # MODEL_NAME=MiniMax-M2.7-highspeed    # previous generation, high-speed
 ```
